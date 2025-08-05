@@ -764,11 +764,22 @@ CSV
 
    pd.read_csv("foo.csv")
 
+Handling common CSV reading errors:
+
+.. ipython:: python
+   :okexcept:
+
+   try:
+       df = pd.read_csv("nonexistent.csv")
+   except FileNotFoundError:
+       print("File not found! Check your file path.")
+   except pd.errors.EmptyDataError:
+       print("The file is empty!")
+
 .. ipython:: python
    :suppress:
 
    import os
-
    os.remove("foo.csv")
 
 Parquet
